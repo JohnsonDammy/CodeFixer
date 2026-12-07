@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CodeFixer AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>CodeFixer AI</h1>
+
+            <p>
+                Paste or upload your broken code and let AI
+                explain the problem and fix it.
+            </p>
+        </div>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="toolbar">
+                <select name="language">
+
+                    <option value="Python"
+                        {% if language == "Python" %}selected{% endif %}>
+                        Python
+                    </option>
+
+                    <option value="PHP"
+                        {% if language == "PHP" %}selected{% endif %}>
+                        PHP
+                    </option>
+
+                    <option value="Laravel"
+                        {% if language == "Laravel" %}selected{% endif %}>
+                        Laravel
+                    </option>
+
+                    <option value="JavaScript"
+                        {% if language == "JavaScript" %}selected{% endif %}>
+                        JavaScript
+                    </option>
+
+                    <option value="TypeScript"
+                        {% if language == "TypeScript" %}selected{% endif %}>
+                        TypeScript
+                    </option>
+
+                    <option value="HTML"
+                        {% if language == "HTML" %}selected{% endif %}>
+                        HTML
+                    </option>
+
+                    <option value="CSS"
+                        {% if language == "CSS" %}selected{% endif %}>
+                        CSS
+                    </option>
+
+                    <option value="SQL"
+                        {% if language == "SQL" %}selected{% endif %}>
+                        SQL
+                    </option>
+
+                    <option value="Java"
+                        {% if language == "Java" %}selected{% endif %}>
+                        Java
+                    </option>
+
+                    <option value="C#"
+                        {% if language == "C#" %}selected{% endif %}>
+                        C#
+                    </option>
+
+                    <option value="C++"
+                        {% if language == "C++" %}selected{% endif %}>
+                        C++
+                    </option>
+
+                </select>
+
+            
+
+
+                <input
+                    type="file"
+                    name="code_file"
+                >
+
+            </div>
+
+
+            <div class="code-area">
+
+
+                <!-- ORIGINAL CODE -->
+
+                <div class="code-box">
+
+                    <h3>Broken Code</h3>
+
+                <textarea
+                    name="code"
+                    placeholder="Paste your broken code here..."
+                >{{ original_code }}</textarea>
+
+                </div>
+
+
+                <!-- FIXED CODE -->
+
+                <div class="code-box">
+
+                    <h3>Fixed Code</h3>
+
+                    <textarea
+                        readonly
+                        placeholder="Your fixed code will appear here..."
+                    >{{ fixed_code }}</textarea>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit">
+                ✨ Fix My Code
+            </button>
+
+        </form>
+
+
+    <div class="explanation">
+
+        <h2>🔍 What CodeFixer Found</h2>
+
+        {% if explanation %}
+
+            <p class="ai-explanation">
+                {{ explanation }}
+            </p>
+
+        {% else %}
+
+            <p>
+                CodeFixer will explain the errors here.
+            </p>
+
+        {% endif %}
+
+
+        {% if message %}
+
+            <p class="status-message">
+                {{ message }}
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    </div>
+
+</body>
+</html>
